@@ -24,3 +24,25 @@ public class MaskAnnotationImpl {
 			}
 		}
 	}
+
+
+private Object getMaskedData(String fieldValue, int beginIndex,
+			int endIndex, String maskCharacter) {
+		int fieldValueLength = fieldValue.length();
+		if (fieldValueLength >= beginIndex && fieldValueLength <= endIndex) {
+			int length = endIndex - beginIndex;
+			String subString = null;
+			if (endIndex != 0) {
+				subString = fieldValue.substring(beginIndex, endIndex);
+			} else if (beginIndex != 0) {
+				subString = fieldValue.substring(beginIndex);
+			}
+			if (subString == null) {
+				length = fieldValueLength;
+				subString = fieldValue;
+			}
+			String replaceValue = String.format("%0" + length + "d", 0).replace("0", maskCharacter);
+			fieldValue = fieldValue.replace(subString, replaceValue);
+		}
+		return fieldValue;
+	}
